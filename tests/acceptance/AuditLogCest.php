@@ -70,6 +70,8 @@ class AuditLogCest {
 		// the original login, leaving the browser on the dashboard instead of the login form.
 		$I->amOnPage( '/wp-login.php' );
 		$I->waitForElement( '#user_login' );
+		// WordPress focuses the username field after a short delay; typing before that can land in the wrong field.
+		$I->waitForJS( "return document.activeElement && document.activeElement.id === 'user_login';", 10 );
 		$I->fillField( '#user_login', 'admin' );
 		$I->fillField( '#user_pass', 'password' );
 		$I->click( '#wp-submit' );
