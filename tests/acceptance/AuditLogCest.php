@@ -63,7 +63,17 @@ class AuditLogCest {
 	 */
 	public function testConfirmActionsInAuditLog( AcceptanceTester $I ) {
 		$I->wantToTest( 'I want to view recent actions and filtering in the audit log.' );
-		$I->loginAsAdmin();
+
+		// Log in manually rather than with loginAsAdmin(). That checks for the login cookie
+		// straight after submitting and retries if it isn't set yet. After the previous test
+		// publishes a post, the server can be slow enough to trigger a retry that collides with
+		// the original login, leaving the browser on the dashboard instead of the login form.
+		$I->amOnPage( '/wp-login.php' );
+		$I->waitForElement( '#user_login' );
+		$I->fillField( '#user_login', 'admin' );
+		$I->fillField( '#user_pass', 'password' );
+		$I->click( '#wp-submit' );
+		$I->waitForElement( '#wpadminbar', 20 );
 
 		// Go to the Audit Log.
 		$I->amOnAdminPage( 'network/admin.php?page=wp_stream' );
@@ -81,7 +91,7 @@ class AuditLogCest {
 		$I->click( '#record-query-submit' );
 
 		// Check if the audit log contains the recently published post.
-		$I->see( '"Test audit log" post published' );
+		$I->waitForText( '"Test audit log" post published' );
 
 		// Fill in the search form.
 		$I->click( '#record-search-input' );
@@ -89,7 +99,7 @@ class AuditLogCest {
 		$I->click( '#search-submit' );
 
 		// Check if the audit log contains the recently published post.
-		$I->see( '"Test audit log" post published' );
+		$I->waitForText( '"Test audit log" post published' );
 	}
 
 }
