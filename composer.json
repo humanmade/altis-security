@@ -22,7 +22,7 @@
 	},
 	"require": {
 		"php": ">=8.2",
-		"bjeavons/zxcvbn-php": "^1.4.2",
+		"bjeavons/zxcvbn-php": "^1.4.3",
 		"altis/browser-security": "^2.2.2",
 		"humanmade/disable-accounts": "^0.2.3",
 		"humanmade/php-basic-auth": "^1.1.10",
